@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b27">
+  <title>Home Management System</title>
+  <style>
+    :root{--bg:#f3f6f5;--ink:#172b28;--muted:#687975;--green:#176b55;--green2:#0e4d40;--gold:#e5b85c;--line:#e2eae7;--card:#fff;--red:#b54747;--shadow:0 12px 32px rgba(17,54,45,.08)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",Arial,sans-serif}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+    .login{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(120deg,rgba(8,39,32,.86),rgba(12,65,52,.66)),url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85') center/cover}
+    .login-card{width:min(440px,100%);background:#fff;border-radius:24px;padding:30px;box-shadow:0 25px 70px #0004;text-align:center}
+    .brand-mark{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#176b55,#d4a94e);display:grid;place-items:center;color:white;font-size:28px;margin:0 auto 14px}
+    h1,h2,h3,p{margin-top:0}.login-card h1{font-size:25px;margin-bottom:8px}.muted{color:var(--muted)}.small{font-size:12px}
+    .btn{border:0;border-radius:12px;padding:11px 15px;background:var(--green);color:#fff;font-weight:700}.btn:hover{filter:brightness(.95)}.btn.secondary{background:#e8f1ed;color:var(--green2)}.btn.gold{background:#b8862d}.btn.danger{background:#a83e3e}.btn:disabled{opacity:.45;cursor:not-allowed}
+    .google{width:100%;background:#fff;color:#26332f;border:1px solid var(--line);margin-top:12px}
+    .app{display:flex;min-height:100vh}.sidebar{width:250px;background:#102b27;color:#eaf4f0;padding:22px 15px;flex-shrink:0}.sidebrand{padding:8px 10px 22px;border-bottom:1px solid #ffffff20;margin-bottom:16px}.sidebrand strong{display:block;font-size:17px}.sidebrand span{font-size:11px;color:#b7d0c6}
+    .nav{display:grid;gap:6px}.nav button{width:100%;text-align:left;background:transparent;color:#d9e8e2;border:0;padding:12px;border-radius:11px}.nav button.active,.nav button:hover{background:#ffffff18;color:#fff}.nav .navicon{display:inline-block;width:27px}
+    .sidebottom{margin-top:24px;border-top:1px solid #ffffff20;padding:15px 8px;font-size:12px;color:#c1d5cd;overflow-wrap:anywhere}
+    .main{flex:1;min-width:0;padding:24px;max-width:1500px;margin:auto;width:100%}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.topbar h2{margin:0;font-size:23px}.userline{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:17px;box-shadow:var(--shadow)}.stat .label{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:7px}.stat .ico{font-size:21px}
+    .grid2{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.panel h3{font-size:16px;margin-bottom:14px}.panel p:last-child{margin-bottom:0}
+    .section{display:none}.section.active{display:block}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.toolbar input,.toolbar select{max-width:260px}
+    label{display:block;font-size:12px;font-weight:700;color:#52645f;margin:0 0 6px}.field{margin-bottom:12px}input,select,textarea{width:100%;border:1px solid #dce6e1;background:#fff;border-radius:10px;padding:10px 11px;color:var(--ink);outline:none}input:focus,select:focus,textarea:focus{border-color:#5caa91;box-shadow:0 0 0 3px #176b5515}
+    .formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.formgrid .wide{grid-column:1/-1}
+    .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:13px}table{width:100%;border-collapse:collapse;min-width:650px;background:#fff}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);font-size:13px}th{background:#f5f8f6;color:#5d706a;font-size:11px}tr:last-child td{border-bottom:0}
+    .pill{display:inline-block;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:800}.pending{background:#fff3d8;color:#8b6112}.paid{background:#dff4e8;color:#176b42}.empty{padding:25px;text-align:center;color:var(--muted)}
+    .unitcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.unitcard{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}.unitcard strong{display:block}.unitcard small{color:var(--muted)}.unitcard .amount{font-weight:800;color:var(--green);margin-top:9px}
+    .receipt{background:#fff;border:1px solid #dfe8e3;border-radius:15px;padding:22px;max-width:680px;margin:0 auto;color:#1b302b}.receipt-head{text-align:center;background:#123d33;color:white;border-radius:12px;padding:17px;margin-bottom:17px}.receipt-head h2{margin:0 0 4px;letter-spacing:1px}.receipt-head small{color:#c9e3d8}.receipt-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;margin:12px 0}.receipt table{min-width:0}.receipt .total{font-size:19px;font-weight:900;text-align:right;margin-top:14px}.receipt .foot{text-align:center;color:#71817b;font-size:11px;margin-top:20px}
+    .notice{background:#fff8e7;border:1px solid #f0dfb6;color:#72561d;padding:12px;border-radius:12px;font-size:12px;margin-bottom:14px}
+    .actions{display:flex;gap:7px;flex-wrap:wrap}.right{text-align:right}
+    @media(max-width:900px){.sidebar{width:210px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.unitcards{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:12px}.sidebrand{padding:4px 8px 10px;margin-bottom:8px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;width:auto;padding:9px 11px}.sidebottom{display:none}.main{padding:15px}.topbar{align-items:flex-start}.topbar h2{font-size:19px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:20px}.unitcards{grid-template-columns:1fr 1fr}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:auto}}
+    @media print{body{background:#fff}.sidebar,.topbar,.no-print,.notice{display:none!important}.app,.main{display:block;padding:0;margin:0}.section{display:none!important}#receiptPreview{display:block!important}.receipt{border:0;box-shadow:none;max-width:none}.receipt-head{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+  </style>
+</head>
+<body>
+  <section id="loginScreen" class="login">
+    <div class="login-card">
+      <div class="brand-mark">⌂</div>
+      <h1>HOME MANAGEMENT SYSTEM</h1>
+      <p class="muted">বাড়ি পরিচালনা ও হিসাব ব্যবস্থাপনা</p>
+      <p class="small muted">আপনার Google অ্যাকাউন্ট দিয়ে নিরাপদে প্রবেশ করুন।</p>
+      <button id="loginBtn" class="btn google">🌐 Continue with Google</button>
+      <p id="loginMsg" class="small muted" style="margin:14px 0 0"></p>
+    </div>
+  </section>
+
+  <div id="appScreen" class="app hidden">
+    <aside class="sidebar">
+      <div class="sidebrand"><strong>⌂ HOME MANAGEMENT</strong><span>Rental & Accounting System</span></div>
+      <nav class="nav">
+        <button class="active" data-section="dashboard">▦ Dashboard</button>
+        <button data-section="units">⌂ Units / ইউনিট</button>
+        <button data-section="tenants">♙ Tenants / ভাড়াটিয়া</button>
+        <button data-section="invoices">▤ Invoices / রসিদ</button>
+        <button data-section="expenses">↗ Expenses / খরচ</button>
+        <button data-section="reports">▥ Reports / রিপোর্ট</button>
+      </nav>
+      <div class="sidebottom"><div id="userEmail"></div><button id="logoutBtn" class="btn secondary" style="margin-top:12px;width:100%">Logout / লগআউট</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div><div class="userline">HOME MANAGEMENT SYSTEM</div><h2 id="pageTitle">Dashboard / ড্যাশবোর্ড</h2></div>
+        <button id="logoutTop" class="btn secondary">Logout</button>
+      </header>
+
+      <section id="dashboard" class="section active">
+        <div class="stats">
+          <div class="stat"><span class="ico">💰</span><div class="label">এই মাসের মোট বিল / Monthly Billing</div><strong id="statBilled">৳0</strong></div>
+          <div class="stat"><span class="ico">✅</span><div class="label">আদায় / Collected</div><strong id="statPaid">৳0</strong></div>
+          <div class="stat"><span class="ico">⏳</span><div class="label">বকেয়া / Due</div><strong id="statDue">৳0</strong></div>
+          <div class="stat"><span class="ico">🧾</span><div class="label">খরচ / Expenses</div><strong id="statExpense">৳0</strong></div>
+        </div>
+        <div class="grid2">
+          <div class="panel"><h3>বাড়ির ইউনিট / Building Units</h3><div id="dashboardUnits" class="unitcards"></div></div>
+          <div class="panel"><h3>সাম্প্রতিক রসিদ / Recent Invoices</h3><div id="recentInvoices"></div></div>
+        </div>
+      </section>
+
+      <section id="units" class="section">
+        <div class="panel">
+          <h3>ইউনিট ও নির্ধারিত বিল / Units & Fixed Charges</h3>
+          <p class="muted small">প্রতিটি ইউনিটের ভাড়া ও বিল একবার সংরক্ষণ করুন। পরে Edit করে পরিবর্তন করা যাবে।</p>
+          <div id="unitList" class="unitcards"></div>
+        </div>
+        <div class="panel" style="margin-top:15px">
+          <h3 id="unitFormTitle">ইউনিটের তথ্য / Unit Setup</h3>
+          <form id="unitForm">
+            <input type="hidden" id="unitId">
+            <div class="formgrid">
+              <div class="field"><label>ইউনিট / Unit</label><select id="unitSelect"></select></div>
+              <div class="field"><label>ভাড়াটিয়ার নাম / Tenant Name</label><input id="unitTenant" placeholder="Tenant full name"></div>
+              <div class="field"><label>WhatsApp নম্বর / WhatsApp Number</label><input id="unitPhone" placeholder="8801XXXXXXXXX" inputmode="tel"></div>
+              <div class="field"><label>মাসিক ভাড়া / House Rent (৳)</label><input id="unitRent" type="number" min="0" value="0"></div>
+              <div class="field"><label>গ্যাস বিল / Gas Bill (৳)</label><input id="unitGas" type="number" min="0" value="0"></div>
+              <div class="field"><label>ময়লা বিল / Garbage Bill (৳)</label><input id="unitGarbage" type="number" min="0" value="0"></div>
+              <div class="field"><label>পানি বিল / Water Bill (৳)</label><input id="unitWater" type="number" min="0" value="0"></div>
+              <div class="field"><label>অন্যান্য বিল / Other Charge (৳)</label><input id="unitOther" type="number" min="0" value="0"></div>
+              <div class="field wide"><label>অন্যান্য বিলের বিবরণ / Other Charge Description</label><input id="unitOtherName" placeholder="e.g. Service Charge"></div>
+            </div>
+            <button class="btn" type="submit">Save Unit / সংরক্ষণ</button>
+            <button class="btn secondary" type="button" id="resetUnit">Clear</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="tenants" class="section">
+        <div class="panel">
+          <h3>ভাড়াটিয়ার তথ্য / Tenant Information</h3>
+          <p class="muted small">ইউনিট সেটআপে নাম ও WhatsApp নম্বর সংরক্ষণ করলে এখানেও দেখা যাবে।</p>
+          <div id="tenantList"></div>
+        </div>
+      </section>
+
+      <section id="invoices" class="section">
+        <div class="panel">
+          <h3>মাসিক রসিদ তৈরি / Create Monthly Invoice</h3>
+          <div class="notice">প্রথমে ইউনিটের নির্ধারিত বিল যাচাই করুন। Create Invoice চাপলে ঐ মাসের বিল সংরক্ষিত হবে। Paid চাপার পর Payment Confirmation তৈরি হবে।</div>
+          <form id="invoiceForm">
+            <div class="formgrid">
+              <div class="field"><label>ইউনিট / Unit</label><select id="invoiceUnit"></select></div>
+              <div class="field"><label>মাস / Billing Month</label><input id="invoiceMonth" type="month" required></div>
+            </div>
+            <div id="invoiceCheck" class="panel" style="background:#f7faf8;box-shadow:none"></div>
+            <label style="display:flex;align-items:center;gap:8px;margin:12px 0"><input id="confirmInvoice" type="checkbox" style="width:auto"> আমি বিলের পরিমাণ যাচাই করেছি / I have checked the bill</label>
+            <button class="btn" type="submit" id="createInvoiceBtn" disabled>Create Invoice / রসিদ তৈরি</button>
+          </form>
+        </div>
+        <div class="panel" style="margin-top:15px">
+          <h3>রসিদের তালিকা / Invoice History</h3>
+          <div id="invoiceList"></div>
+        </div>
+      </section>
+
+      <section id="expenses" class="section">
+        <div class="panel">
+          <h3>নতুন খরচ যোগ / Add Expense</h3>
+          <form id="expenseForm">
+            <div class="formgrid">
+              <div class="field"><label>খরচের নাম / Expense Title</label><input id="expenseTitle" required placeholder="e.g. Building repair"></div>
+              <div class="field"><label>টাকা / Amount (৳)</label><input id="expenseAmount" type="number" min="1" required></div>
+              <div class="field"><label>তারিখ / Date</label><input id="expenseDate" type="date" required></div>
+              <div class="field"><label>বিবরণ / Note</label><input id="expenseNote"></div>
+            </div>
+            <button class="btn" type="submit">Save Expense / খরচ সংরক্ষণ</button>
+          </form>
+        </div>
+        <div class="panel" style="margin-top:15px"><h3>খরচের তালিকা / Expense History</h3><div id="expenseList"></div></div>
+      </section>
+
+      <section id="reports" class="section">
+        <div class="panel"><h3>মাসিক রিপোর্ট / Monthly Report</h3><div class="field" style="max-width:250px"><label>মাস নির্বাচন / Select Month</label><input id="reportMonth" type="month"></div><div id="reportContent"></div></div>
+      </section>
+
+      <section id="receiptPreview" class="section">
+        <div class="no-print toolbar"><button class="btn secondary" id="backInvoices">← Back to Invoices</button><button class="btn gold" id="printReceipt">Download / Print PDF</button><button class="btn" id="sendReceipt">Send via WhatsApp</button></div>
+        <div id="receiptPaper" class="receipt"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+    import { getFirestore, collection, doc, getDocs, setDoc, addDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+    // আপনার Firebase Console থেকে দেওয়া প্রকৃত Web App Config
+    const firebaseConfig = {
+      apiKey: "AIzaSyBxB8qcw7K3iX5zfEynUwsWF5CnUKPLwOQ",
+      authDomain: "home-management-system-42091.firebaseapp.com",
+      projectId: "home-management-system-42091",
+      storageBucket: "home-management-system-42091.firebasestorage.app",
+      messagingSenderId: "749536821057",
+      appId: "1:749536821057:web:9e8bf7076b023b27696bc0",
+      measurementId: "G-GWNX005J1C"
+    };
+
+    const $ = id => document.getElementById(id);
+    const unitDefs = [
+      {id:"1A",floor:"1st Floor",side:"East / পূর্ব"},
+      {id:"1B",floor:"1st Floor",side:"West / পশ্চিম"},
+      {id:"2A",floor:"2nd Floor",side:"East / পূর্ব"},
+      {id:"2B",floor:"2nd Floor",side:"West / পশ্চিম"},
+      {id:"4A",floor:"4th Floor",side:"East / পূর্ব"},
+      {id:"4B",floor:"4th Floor",side:"West / পশ্চিম"}
+    ];
+    const money = n => "৳" + Number(n||0).toLocaleString("en-IN");
+    const monthLabel = m => { if(!m) return ""; const [y,mo]=m.split("-"); return new Date(Number(y),Number(mo)-1,1).toLocaleString("en-US",{month:"long",year:"numeric"}); };
+    const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    let auth,db,currentUser=null,units={},invoices=[],expenses=[],activeReceipt=null;
+    const ready = () => firebaseConfig.apiKey.startsWith("AIza") && firebaseConfig.projectId!=="YOUR_PROJECT_ID";
+    function showLogin(msg=""){ $("loginScreen").classList.remove("hidden"); $("appScreen").classList.add("hidden"); $("loginMsg").textContent=msg; }
+    function showApp(){ $("loginScreen").classList.add("hidden"); $("appScreen").classList.remove("hidden"); $("userEmail").textContent=currentUser?.email||""; }
+    function userCol(name){ return collection(db,"users",currentUser.uid,name); }
+    function userDoc(name,id){ return doc(db,"users",currentUser.uid,name,id); }
+    function unitTotal(u){return ["rent","gas","garbage","water","other"].reduce((s,k)=>s+Number(u?.[k]||0),0);}
+    function fillUnitSelects(){
+      const opts=unitDefs.map(u=>`<option value="${u.id}">Unit ${u.id} — ${u.side}</option>`).join("");
+      $("unitSelect").innerHTML=opts; $("invoiceUnit").innerHTML=opts;
+    }
+    async function loadData(){
+      const [us,is,es]=await Promise.all([getDocs(userCol("units")),getDocs(userCol("invoices")),getDocs(userCol("expenses"))]);
+      units={}; us.forEach(d=>units[d.id]=d.data());
+      invoices=is.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+      expenses=es.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+      renderAll();
+    }
+    function renderAll(){renderUnits();renderTenants();renderInvoiceCheck();renderInvoices();renderExpenses();renderDashboard();renderReport();}
+    function renderUnits(){
+      $("unitList").innerHTML=unitDefs.map(d=>{const u=units[d.id]||{};return `<div class="unitcard"><strong>Unit ${d.id}</strong><small>${d.floor} • ${d.side}</small><p style="margin:9px 0 3px">${esc(u.tenant||"No tenant added")}</p><small>${u.phone?"WhatsApp: "+esc(u.phone):"WhatsApp not set"}</small><div class="amount">${money(unitTotal(u))} / month</div><button class="btn secondary" style="margin-top:10px" data-edit-unit="${d.id}">Edit / সম্পাদনা</button></div>`}).join("");
+      $("dashboardUnits").innerHTML=$("unitList").innerHTML;
+      document.querySelectorAll("[data-edit-unit]").forEach(b=>b.onclick=()=>editUnit(b.dataset.editUnit));
+    }
+    function renderTenants(){
+      const rows=unitDefs.filter(d=>units[d.id]?.tenant).map(d=>{const u=units[d.id];return `<tr><td>Unit ${d.id}</td><td>${esc(u.tenant)}</td><td>${esc(u.phone||"—")}</td><td>${money(unitTotal(u))}</td></tr>`}).join("");
+      $("tenantList").innerHTML=rows?`<div class="tablewrap"><table><thead><tr><th>Unit</th><th>Tenant Name</th><th>WhatsApp</th><th>Monthly Total</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="empty">এখনো ভাড়াটিয়ার তথ্য যোগ করা হয়নি।</div>`;
+    }
+    function editUnit(id){
+      const u=units[id]||{};$("unitSelect").value=id;$("unitTenant").value=u.tenant||"";$("unitPhone").value=u.phone||"";
+      $("unitRent").value=u.rent||0;$("unitGas").value=u.gas||0;$("unitGarbage").value=u.garbage||0;$("unitWater").value=u.water||0;$("unitOther").value=u.other||0;$("unitOtherName").value=u.otherName||"";
+      $("unitFormTitle").textContent="Edit Unit "+id+" / ইউনিট সম্পাদনা";$("units").scrollIntoView({behavior:"smooth"});
+    }
+    $("unitForm").addEventListener("submit",async e=>{
+      e.preventDefault();const id=$("unitSelect").value;
+      const data={tenant:$("unitTenant").value.trim(),phone:$("unitPhone").value.trim().replace(/[^\d]/g,""),rent:Number($("unitRent").value),gas:Number($("unitGas").value),garbage:Number($("unitGarbage").value),water:Number($("unitWater").value),other:Number($("unitOther").value),otherName:$("unitOtherName").value.trim(),updatedAt:serverTimestamp()};
+      await setDoc(userDoc("units",id),data,{merge:true});units[id]=data;renderAll();$("unitForm").reset();$("unitFormTitle").textContent="ইউনিটের তথ্য / Unit Setup";fillUnitSelects();alert("Unit saved successfully.");
+    });
+    $("resetUnit").onclick=()=>{$("unitForm").reset();$("unitFormTitle").textContent="ইউনিটের তথ্য / Unit Setup"};
+    function renderInvoiceCheck(){
+      const id=$("invoiceUnit").value,u=units[id]||{},charges=[["House Rent",u.rent],["Gas Bill",u.gas],["Garbage Bill",u.garbage],["Water Bill",u.water],[u.otherName||"Other Charge",u.other]];
+      $("invoiceCheck").innerHTML=`<strong>Unit ${id} — ${esc(u.tenant||"Tenant not set")}</strong><div class="muted small">${esc(u.phone||"WhatsApp number not set")}</div><div style="margin-top:10px">${charges.filter(x=>Number(x[1])>0).map(x=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #e5ece8"><span>${esc(x[0])}</span><b>${money(x[1])}</b></div>`).join("")||"প্রথমে ইউনিটের নির্ধারিত বিল যোগ করুন।"}</div><div style="display:flex;justify-content:space-between;margin-top:12px;font-weight:900"><span>Total Amount</span><span>${money(unitTotal(u))}</span></div>`;
+      $("createInvoiceBtn").disabled=!$("confirmInvoice").checked||!u.tenant||unitTotal(u)<=0;
+    }
+    $("invoiceUnit").onchange=()=>{$("confirmInvoice").checked=false;renderInvoiceCheck()};
+    $("confirmInvoice").onchange=renderInvoiceCheck;
+    $("invoiceForm").addEventListener("submit",async e=>{
+      e.preventDefault();const unitId=$("invoiceUnit").value,month=$("invoiceMonth").value,u=units[unitId]||{};
+      if(!month||!u.tenant)return alert("ইউনিটে ভাড়াটিয়ার তথ্য ও মাস নির্বাচন করুন।");
+      const existing=invoices.find(x=>x.unitId===unitId&&x.month===month);
+      if(existing)return alert("এই ইউনিটের এই মাসের রসিদ আগে থেকেই তৈরি হয়েছে।");
+      const charges={rent:Number(u.rent||0),gas:Number(u.gas||0),garbage:Number(u.garbage||0),water:Number(u.water||0),other:Number(u.other||0),otherName:u.otherName||"Other Charge"};
+      const invoice={unitId,tenant:u.tenant,phone:u.phone||"",floor:unitDefs.find(x=>x.id===unitId).floor,side:unitDefs.find(x=>x.id===unitId).side,month,charges,total:["rent","gas","garbage","water","other"].reduce((sum,k)=>sum+charges[k],0),status:"PENDING",createdAt:serverTimestamp()};
+      const ref=await addDoc(userCol("invoices"),invoice);invoices.unshift({id:ref.id,...invoice});$("confirmInvoice").checked=false;renderAll();openReceipt(invoices[0],"invoice");
+    });
+    function renderInvoices(){
+      const rows=invoices.map(i=>`<tr><td>${esc(i.month)}</td><td>Unit ${esc(i.unitId)}</td><td>${esc(i.tenant)}</td><td>${money(i.total)}</td><td><span class="pill ${i.status==="PAID"?"paid":"pending"}">${i.status}</span></td><td><div class="actions"><button class="btn secondary" data-view="${i.id}">View</button>${i.status!=="PAID"?`<button class="btn" data-paid="${i.id}">Paid</button>`:`<button class="btn gold" data-payment="${i.id}">Payment Receipt</button>`}</div></td></tr>`).join("");
+      $("invoiceList").innerHTML=rows?`<div class="tablewrap"><table><thead><tr><th>Month</th><th>Unit</th><th>Tenant</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="empty">কোনো রসিদ তৈরি হয়নি।</div>`;
+      document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>openReceipt(invoices.find(i=>i.id===b.dataset.view),"invoice"));
+      document.querySelectorAll("[data-payment]").forEach(b=>b.onclick=()=>openReceipt(invoices.find(i=>i.id===b.dataset.payment),"payment"));
+      document.querySelectorAll("[data-paid]").forEach(b=>b.onclick=()=>markPaid(b.dataset.paid));
+      $("recentInvoices").innerHTML=invoices.slice(0,5).map(i=>`<div style="padding:9px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px"><span>Unit ${esc(i.unitId)} • ${esc(i.month)}</span><b>${money(i.total)}</b></div>`).join("")||`<div class="empty">No invoices yet</div>`;
+    }
+    async function markPaid(id){
+      const inv=invoices.find(x=>x.id===id);if(!inv)return;
+      if(!confirm("টাকা গ্রহণ করা হয়েছে নিশ্চিত করছেন? / Confirm payment received?"))return;
+      const paidAt=new Date().toISOString();await updateDoc(userDoc("invoices",id),{status:"PAID",paidAt});
+      inv.status="PAID";inv.paidAt=paidAt;renderAll();openReceipt(inv,"payment");
+    }
+    function receiptHTML(i,type){
+      const c=i.charges||{},items=[["House Rent",c.rent],["Gas Bill",c.gas],["Garbage Bill",c.garbage],["Water Bill",c.water],[c.otherName||"Other Charge",c.other]].filter(x=>Number(x[1])>0);
+      const paid=type==="payment";
+      return `<div class="receipt-head"><h2>HOME MANAGEMENT SYSTEM</h2><small>${paid?"PAYMENT CONFIRMATION RECEIPT":"MONTHLY RENT INVOICE"}</small></div>
+      <div style="display:flex;justify-content:space-between;gap:8px;font-size:12px"><b>${paid?"PAYMENT RECEIPT":"INVOICE"}</b><span>Invoice No: HMS-${esc(i.id.slice(-8).toUpperCase())}</span></div>
+      <div class="receipt-meta"><div><b>Tenant Name:</b> ${esc(i.tenant)}</div><div><b>Unit:</b> ${esc(i.unitId)}</div><div><b>Floor:</b> ${esc(i.floor)}</div><div><b>Side:</b> ${esc(i.side)}</div><div><b>Billing Month:</b> ${esc(monthLabel(i.month))}</div><div><b>${paid?"Payment Date":"Invoice Date"}:</b> ${paid?new Date(i.paidAt).toLocaleDateString("en-GB"):new Date().toLocaleDateString("en-GB")}</div></div>
+      <div style="font-weight:800;margin:15px 0 8px">BILL DETAILS</div><table><thead><tr><th>Description</th><th class="right">Amount (BDT)</th></tr></thead><tbody>${items.map(x=>`<tr><td>${esc(x[0])}</td><td class="right">${Number(x[1]).toLocaleString("en-US")}</td></tr>`).join("")}<tr><td><b>Total Amount</b></td><td class="right"><b>${Number(i.total).toLocaleString("en-US")}</b></td></tr></tbody></table>
+      <div class="total">TOTAL: BDT ${Number(i.total).toLocaleString("en-US")}</div>
+      <div style="margin-top:15px;text-align:right"><span class="pill ${paid?"paid":"pending"}">${paid?"PAID":"PAYMENT PENDING"}</span></div>
+      <div class="foot">${paid?"Your payment has been received successfully. Thank you.":"Please pay the monthly bill by the due date. Thank you."}<br>HOME MANAGEMENT SYSTEM</div>`;
+    }
+    function openReceipt(i,type){if(!i)return;activeReceipt={invoice:i,type};$("receiptPaper").innerHTML=receiptHTML(i,type);document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));$("receiptPreview").classList.add("active");$("pageTitle").textContent=type==="payment"?"Payment Receipt":"Monthly Invoice";}
+    $("printReceipt").onclick=()=>window.print();
+    $("backInvoices").onclick=()=>{document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));$("invoices").classList.add("active");$("pageTitle").textContent="Invoices / রসিদ"};
+    $("sendReceipt").onclick=()=>{
+      if(!activeReceipt)return;const {invoice:i,type}=activeReceipt;
+      if(!i.phone)return alert("এই ইউনিটের WhatsApp নম্বর সংরক্ষণ করা নেই। Unit Setup থেকে যোগ করুন।");
+      const lines=[ "HOME MANAGEMENT SYSTEM",type==="payment"?"PAYMENT CONFIRMATION RECEIPT":"MONTHLY RENT INVOICE","Invoice No: HMS-"+i.id.slice(-8).toUpperCase(),"Tenant Name: "+i.tenant,"Unit: "+i.unitId,"Floor: "+i.floor,"Side: "+i.side,"Billing Month: "+monthLabel(i.month),"", "BILL DETAILS", "House Rent: BDT "+(i.charges.rent||0),"Gas Bill: BDT "+(i.charges.gas||0),"Garbage Bill: BDT "+(i.charges.garbage||0),"Water Bill: BDT "+(i.charges.water||0), (i.charges.otherName||"Other Charge")+": BDT "+(i.charges.other||0),"TOTAL AMOUNT: BDT "+i.total,"PAYMENT STATUS: "+(type==="payment"?"PAID":"PENDING"),type==="payment"?"Your payment has been received successfully. Thank you.":"Please pay the monthly bill by the due date. Thank you."];
+      const phone=i.phone.replace(/[^\d]/g,"");window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(lines.join("\n")),"_blank","noopener");
+    };
+    $("expenseForm").addEventListener("submit",async e=>{
+      e.preventDefault();const data={title:$("expenseTitle").value.trim(),amount:Number($("expenseAmount").value),date:$("expenseDate").value,note:$("expenseNote").value.trim(),createdAt:serverTimestamp()};
+      await addDoc(userCol("expenses"),data);$("expenseForm").reset();$("expenseDate").value=new Date().toISOString().slice(0,10);await loadData();
+    });
+    function renderExpenses(){const rows=expenses.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.title)}</td><td>${esc(x.note||"—")}</td><td>${money(x.amount)}</td></tr>`).join("");$("expenseList").innerHTML=rows?`<div class="tablewrap"><table><thead><tr><th>Date</th><th>Expense</th><th>Note</th><th>Amount</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="empty">কোনো খরচ যোগ করা হয়নি।</div>`;}
+    function renderDashboard(){
+      const m=new Date().toISOString().slice(0,7),monthInv=invoices.filter(i=>i.month===m),billed=monthInv.reduce((s,i)=>s+i.total,0),paid=monthInv.filter(i=>i.status==="PAID").reduce((s,i)=>s+i.total,0),expense=expenses.filter(e=>String(e.date||"").startsWith(m)).reduce((s,e)=>s+e.amount,0);
+      $("statBilled").textContent=money(billed);$("statPaid").textContent=money(paid);$("statDue").textContent=money(billed-paid);$("statExpense").textContent=money(expense);
+    }
+    function renderReport(){
+      const m=$("reportMonth").value||new Date().toISOString().slice(0,7),mi=invoices.filter(i=>i.month===m),me=expenses.filter(e=>String(e.date||"").startsWith(m));
+      const total=mi.reduce((s,i)=>s+i.total,0),collected=mi.filter(i=>i.status==="PAID").reduce((s,i)=>s+i.total,0),cost=me.reduce((s,e)=>s+e.amount,0);
+      $("reportContent").innerHTML=`<div class="stats" style="margin-top:15px"><div class="stat"><div class="label">Total Billing</div><strong>${money(total)}</strong></div><div class="stat"><div class="label">Collected</div><strong>${money(collected)}</strong></div><div class="stat"><div class="label">Due</div><strong>${money(total-collected)}</strong></div><div class="stat"><div class="label">Expenses</div><strong>${money(cost)}</strong></div></div><h3>Net Balance / নিট হিসাব: ${money(collected-cost)}</h3><p class="muted small">Month: ${esc(monthLabel(m))}</p>`;
+    }
+    $("reportMonth").value=new Date().toISOString().slice(0,7);$("reportMonth").onchange=renderReport;
+    $("invoiceMonth").value=new Date().toISOString().slice(0,7);$("expenseDate").value=new Date().toISOString().slice(0,10);
+    document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));$(b.dataset.section).classList.add("active");$("pageTitle").textContent=b.textContent;});
+    async function login(){
+      if(!ready())return showLogin("প্রথমে Firebase config বসাতে হবে।");
+      try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment"].includes(e.code)){await signInWithRedirect(auth,new GoogleAuthProvider())}else showLogin("Login failed: "+e.message)}
+    }
+    $("loginBtn").onclick=login;
+    async function logout(){if(auth)await signOut(auth)}
+    $("logoutBtn").onclick=logout;$("logoutTop").onclick=logout;
+    fillUnitSelects();
+    if(!ready()){showLogin("Firebase config বসানোর পর Google Login চালু হবে।");}
+    else{
+      const app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
+      getRedirectResult(auth).catch(e=>showLogin(e.message));
+      onAuthStateChanged(auth,async user=>{
+        if(user){currentUser=user;showApp();try{await loadData()}catch(e){alert("ডেটা লোড হয়নি: "+e.message)}}
+        else{currentUser=null;showLogin()}
+      });
+    }
+  </script>
+</body>
+</html>
